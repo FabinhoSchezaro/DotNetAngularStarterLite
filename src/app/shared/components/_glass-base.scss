@@ -1,0 +1,112 @@
+// Base visual compartilhada: barra de vidro + botões + indicador deslizante.
+// Cada estilo importa este arquivo e adiciona o seu efeito por cima.
+
+:host {
+  // Neon do menu: herda as variáveis do tema global (styles.scss);
+  // pode ser sobrescrito no elemento hospedeiro.
+  --glass-accent: var(--glass-accent-global, #22d3ee);
+  --glass-accent-2: var(--glass-accent-2-global, #a78bfa);
+  --glass-text: rgba(255, 255, 255, 0.72);
+  --glass-text-active: #ffffff;
+  --glass-bar-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(255, 255, 255, 0.1)
+  );
+  --glass-bar-border: rgba(255, 255, 255, 0.28);
+  display: block;
+  width: min(420px, 100%);
+}
+
+// Tema claro: barra de vidro clara, texto escuro legível; a lente do
+// Dark Neon Lens continua escura (ver dark-neon-lens-menu.scss).
+:host-context([data-theme='light']) {
+  --glass-text: rgba(23, 18, 54, 0.66);
+  --glass-text-active: #ffffff;
+  --glass-bar-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78),
+    rgba(255, 255, 255, 0.5) 55%,
+    rgba(255, 255, 255, 0.66)
+  );
+  --glass-bar-border: rgba(81, 43, 212, 0.28);
+}
+
+.glass-bar {
+  position: relative;
+  display: flex;
+  padding: 10px 8px;
+  border-radius: 28px;
+  background: var(--glass-bar-bg);
+  border: 1px solid var(--glass-bar-border);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.glass-indicator {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 8px;
+  width: calc((100% - 16px) / var(--count));
+  transform: translateX(calc(var(--index) * 100%));
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.glass-item {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--glass-text);
+  font: 500 11px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &.active {
+    color: var(--glass-text-active);
+
+    svg {
+      transform: translateY(-1px) scale(1.08);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--glass-accent-2);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-indicator,
+  .glass-item,
+  .glass-item svg {
+    transition: none !important;
+    animation: none !important;
+  }
+}

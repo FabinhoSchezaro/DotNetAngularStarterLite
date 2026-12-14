@@ -1,0 +1,41 @@
+.welcome {
+  margin: 0 0 20px;
+  color: var(--text-muted);
+
+  strong {
+    color: var(--text);
+  }
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.home-card {
+  border-radius: var(--radius);
+  background: var(--surface);
+  border-color: var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+  }
+
+  p {
+    color: var(--text-muted);
+  }
+
+  code {
+    font-size: 0.9em;
+  }
+}
+
+.home-note {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+}

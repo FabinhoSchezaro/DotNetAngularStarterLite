@@ -1,0 +1,50 @@
+<app-page-header
+  title="Início"
+  subtitle="Você está na versão lite do template: login, shell responsivo e lista de produtos somente leitura, tudo falando com a API .NET."
+/>
+
+@if (user(); as currentUser) {
+  <p class="welcome">
+    Sessão ativa como
+    <strong>{{ currentUser.name || currentUser.email }}</strong>
+    @if (currentUser.role) {
+      <span class="welcome-role">({{ currentUser.role }})</span>
+    }
+    — o token JWT está sendo enviado nas chamadas, como você pode ver na
+    lista de produtos.
+  </p>
+}
+
+<div class="home-grid">
+  <mat-card class="home-card" appearance="outlined">
+    <mat-card-content>
+      <h2>Veja a integração funcionando</h2>
+      <p>
+        A lista de produtos consome <code>GET /api/products</code> com o
+        token do login. Se a API estiver no ar, os dados aparecem na tabela.
+      </p>
+      <a mat-flat-button routerLink="/products">
+        <mat-icon aria-hidden="true">inventory_2</mat-icon>
+        Ver produtos
+      </a>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="home-card" appearance="outlined">
+    <mat-card-content>
+      <h2>Na versão completa</h2>
+      <mat-list>
+        @for (feature of fullVersionFeatures; track feature) {
+          <mat-list-item>
+            <mat-icon matListItemIcon aria-hidden="true">check_circle</mat-icon>
+            <span matListItemTitle>{{ feature }}</span>
+          </mat-list-item>
+        }
+      </mat-list>
+      <p class="home-note">
+        Entre na lista de espera pelo link no README para saber quando a
+        versão completa estiver disponível.
+      </p>
+    </mat-card-content>
+  </mat-card>
+</div>

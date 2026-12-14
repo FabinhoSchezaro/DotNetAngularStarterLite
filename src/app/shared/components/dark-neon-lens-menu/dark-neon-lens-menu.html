@@ -1,0 +1,20 @@
+<nav
+  class="glass-bar neon-lens"
+  [style.--index]="activeIndex()"
+  [style.--count]="items().length"
+  aria-label="Menu Dark Neon Lens"
+>
+  <span class="glass-indicator" aria-hidden="true"></span>
+  @for (item of items(); track item.id) {
+    <button
+      type="button"
+      class="glass-item"
+      [class.active]="isActive(item)"
+      [attr.aria-current]="isActive(item) ? 'page' : null"
+      (click)="select(item)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.iconPath" /></svg>
+      <span>{{ item.label }}</span>
+    </button>
+  }
+</nav>

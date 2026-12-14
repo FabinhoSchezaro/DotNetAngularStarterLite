@@ -1,0 +1,55 @@
+<app-page-header
+  title="Produtos"
+  subtitle="Lista somente leitura consumindo a API .NET — a integração funcionando de ponta a ponta."
+/>
+
+@if (error(); as errorMessage) {
+  <p class="alert alert-error" role="alert">
+    <mat-icon aria-hidden="true">error</mat-icon>
+    <span>{{ errorMessage }}</span>
+    <button mat-button type="button" (click)="load()">Tentar de novo</button>
+  </p>
+}
+
+@if (loading()) {
+  <app-loading-spinner label="Carregando produtos…" />
+} @else if (products().length === 0 && !error()) {
+  <app-empty-state
+    title="Nenhum produto cadastrado"
+    description="A API respondeu, mas ainda não há produtos. Cadastre um produto pela API (Swagger) e recarregue esta página para vê-lo aqui. Na versão completa, o cadastro é feito direto nesta tela."
+    icon="inventory_2"
+  />
+} @else if (products().length > 0) {
+  <mat-card class="table-card" appearance="outlined">
+    <div class="table-wrap">
+      <table mat-table [dataSource]="products()" aria-label="Lista de produtos">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Nome</th>
+          <td mat-cell *matCellDef="let product">{{ product.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef>Preço</th>
+          <td mat-cell *matCellDef="let product">
+            {{ product.price | currency: 'BRL' }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="createdAt">
+          <th mat-header-cell *matHeaderCellDef>Criado em</th>
+          <td mat-cell *matCellDef="let product">
+            {{ product.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </mat-card>
+
+  <p class="list-note">
+    Mostrando {{ products().length }} de {{ totalItems() }} produto(s).
+    Criar, editar, excluir, buscar e paginar fazem parte da versão completa.
+  </p>
+}

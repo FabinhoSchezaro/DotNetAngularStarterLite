@@ -1,0 +1,184 @@
+.shell {
+  min-height: 100dvh;
+  background: transparent;
+  color: var(--text);
+}
+
+// Sidebar (mat-sidenav): só no desktop. No mobile quem navega é o
+// menu Dark Neon Lens fixo embaixo.
+.sidebar {
+  display: none;
+}
+
+.shell-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: transparent;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 16px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--chrome-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text);
+}
+
+.topbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 17px;
+}
+
+.topbar-spacer {
+  flex: 1;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.topbar-user {
+  color: var(--text-muted);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content {
+  flex: 1;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 24px 20px 120px;
+}
+
+.mobile-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+
+  app-dark-neon-lens-menu {
+    pointer-events: auto;
+    // As cores --glass-* vêm do tema (styles.scss): neon violeta/ciano
+    // no escuro, violeta profundo no claro.
+  }
+}
+
+@media (min-width: 900px) {
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+    padding: 24px 18px;
+    border-right: 1px solid var(--border);
+    background: var(--chrome-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--text);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding: 0 8px;
+  }
+
+  .brand-mark {
+    background: linear-gradient(135deg, var(--accent-soft), var(--accent));
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    box-shadow: 0 0 18px rgba(124, 92, 255, 0.55);
+  }
+
+  .brand-name {
+    font-weight: 700;
+  }
+
+  .sidebar-link {
+    border-radius: 12px;
+    margin-bottom: 6px;
+    border: 1px solid transparent;
+    --mdc-list-list-item-label-text-color: var(--text-muted);
+    --mdc-list-list-item-leading-icon-color: var(--text-muted);
+
+    &:hover {
+      --mdc-list-list-item-label-text-color: var(--text);
+      --mdc-list-list-item-leading-icon-color: var(--text);
+    }
+
+    &.active {
+      border-color: rgba(167, 139, 250, 0.55);
+      background: linear-gradient(
+        135deg,
+        rgba(124, 92, 255, 0.32),
+        rgba(81, 43, 212, 0.18)
+      );
+      box-shadow: 0 0 16px rgba(124, 92, 255, 0.35);
+      --mdc-list-list-item-label-text-color: var(--on-accent-soft);
+      --mdc-list-list-item-leading-icon-color: var(--neon);
+    }
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding: 16px 8px 0;
+
+    .logout-button {
+      width: 100%;
+      border-radius: 12px;
+    }
+  }
+
+  .user-name {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .user-role {
+    margin: 2px 0 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .topbar-brand {
+    display: none;
+  }
+
+  .content {
+    padding: 32px 32px 48px;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+}
+
+// No mobile o mat-sidenav fica oculto e o conteúdo ocupa a largura toda.
+@media (max-width: 899px) {
+  .shell .mat-drawer-content {
+    margin-left: 0 !important;
+  }
+}

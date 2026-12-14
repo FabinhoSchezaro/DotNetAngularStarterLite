@@ -1,0 +1,188 @@
+// Tema Angular Material (M3) + variáveis próprias dark/light.
+// O tema ativo é definido por data-theme="dark|light" no <html>
+// (ThemeService). Os componentes Material leem as variáveis --mat-sys-*
+// emitidas por mat.theme() abaixo; o restante da UI usa as variáveis
+// próprias (--bg, --text, --glass-* do menu Dark Neon Lens).
+// Paletas: violeta (primária) + ciano (terciária), combinando com o
+// neon do Dark Neon Lens nos dois modos.
+
+@use '@angular/material' as mat;
+
+:root,
+:root[data-theme='dark'] {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$cyan-palette,
+        theme-type: dark,
+      ),
+      typography: Roboto,
+      density: 0,
+    ),
+    $overrides: (
+      primary: #a78bfa,
+      on-primary: #2a1470,
+      primary-container: #512bd4,
+      on-primary-container: #ffffff,
+      tertiary: #22d3ee,
+      on-tertiary: #083344,
+      background: #0b0e1a,
+      on-background: #f2f4ff,
+      surface: #11152a,
+      surface-dim: #0b0e1a,
+      surface-bright: #1c2140,
+      surface-container-lowest: #080a14,
+      surface-container-low: #11152a,
+      surface-container: #161b36,
+      surface-container-high: #1c2140,
+      surface-container-highest: #242a4d,
+      on-surface: #f2f4ff,
+      on-surface-variant: rgba(242, 244, 255, 0.72),
+      outline: rgba(242, 244, 255, 0.38),
+      outline-variant: rgba(242, 244, 255, 0.16),
+      error: #fb7185,
+      on-error: #4c0519,
+    )
+  );
+
+  --bg: #0b0e1a;
+  --bg-soft: #11152a;
+  --chrome-bg: rgba(11, 14, 26, 0.72);
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f2f4ff;
+  --text-muted: rgba(242, 244, 255, 0.66);
+  --accent: #512bd4;
+  --accent-soft: #7c5cff;
+  --neon: #a78bfa;
+  --on-accent-soft: #ffffff;
+  --danger: #fb7185;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --alert-error-bg: rgba(251, 113, 133, 0.12);
+  --alert-error-border: rgba(251, 113, 133, 0.45);
+  --alert-error-text: #fecdd3;
+  --glow-1: rgba(81, 43, 212, 0.35);
+  --glow-2: rgba(124, 92, 255, 0.22);
+  --radius: 18px;
+  --glass-accent-global: #22d3ee;
+  --glass-accent-2-global: #a78bfa;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$cyan-palette,
+        theme-type: light,
+      ),
+      typography: Roboto,
+      density: 0,
+    ),
+    $overrides: (
+      primary: #512bd4,
+      on-primary: #ffffff,
+      primary-container: #e4dcff,
+      on-primary-container: #2a1470,
+      tertiary: #0369a1,
+      on-tertiary: #ffffff,
+      background: #eef0ff,
+      on-background: #171236,
+      surface: #ffffff,
+      surface-dim: #e3e6fb,
+      surface-bright: #ffffff,
+      surface-container-lowest: #ffffff,
+      surface-container-low: #f6f7ff,
+      surface-container: #eef0ff,
+      surface-container-high: #e6e9fd,
+      surface-container-highest: #dde1fa,
+      on-surface: #171236,
+      on-surface-variant: rgba(23, 18, 54, 0.72),
+      outline: rgba(23, 18, 54, 0.42),
+      outline-variant: rgba(81, 43, 212, 0.2),
+      error: #be123c,
+      on-error: #ffffff,
+    )
+  );
+
+  --bg: #eef0ff;
+  --bg-soft: #ffffff;
+  --chrome-bg: rgba(255, 255, 255, 0.78);
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-strong: rgba(255, 255, 255, 0.85);
+  --border: rgba(81, 43, 212, 0.18);
+  --text: #171236;
+  --text-muted: rgba(23, 18, 54, 0.68);
+  --accent: #512bd4;
+  --accent-soft: #6d3df0;
+  --neon: #512bd4;
+  --on-accent-soft: #2a1470;
+  --danger: #be123c;
+  --success: #047857;
+  --warning: #b45309;
+  --alert-error-bg: rgba(225, 29, 72, 0.08);
+  --alert-error-border: rgba(225, 29, 72, 0.4);
+  --alert-error-text: #881337;
+  --glow-1: rgba(124, 92, 255, 0.2);
+  --glow-2: rgba(34, 211, 238, 0.16);
+  --radius: 18px;
+  --glass-accent-global: #0369a1;
+  --glass-accent-2-global: #512bd4;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 85% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(700px 420px at -10% 110%, var(--glow-2), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font: 400 16px/1.55 Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: var(--neon);
+}
+
+:focus-visible {
+  outline: 2px solid var(--neon);
+  outline-offset: 2px;
+}
+
+// Alerta de erro de página (ex.: API fora do ar). Erros de campo usam mat-error.
+.alert {
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+
+  &.alert-error {
+    background: var(--alert-error-bg);
+    border: 1px solid var(--alert-error-border);
+    color: var(--alert-error-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
